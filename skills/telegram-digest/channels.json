@@ -1,0 +1,16 @@
+{
+  "channels": [
+    {"slug": "denissexy", "name": "Denis Sexy IT", "url": "https://t.me/s/denissexy"},
+    {"slug": "cgevent", "name": "Метаверсище", "url": "https://t.me/s/cgevent"},
+    {"slug": "seeallochnaya", "name": "Сиолошная", "url": "https://t.me/s/seeallochnaya"},
+    {"slug": "ai_newz", "name": "эйай ньюз", "url": "https://t.me/s/ai_newz"},
+    {"slug": "llm_under_hood", "name": "LLM под капотом", "url": "https://t.me/s/llm_under_hood"},
+    {"slug": "techsparks", "name": "TechSparks", "url": "https://t.me/s/techsparks"},
+    {"slug": "data_secrets", "name": "Data Secrets", "url": "https://t.me/s/data_secrets"},
+    {"slug": "genaimon", "name": "GenAI Monitor", "url": "https://t.me/s/genaimon"},
+    {"slug": "opendatascience", "name": "ODS.ai", "url": "https://t.me/s/opendatascience"},
+    {"slug": "varim_ml", "name": "Варим МЛ", "url": "https://t.me/s/varim_ml"},
+    {"slug": "dAIpotestit", "name": "Даю потестить", "url": "https://t.me/s/dAIpotestit"},
+    {"slug": "machinelearningresearchnews", "name": "ML Research News", "url": "https://t.me/s/machinelearningresearchnews"}
+  ]
+}

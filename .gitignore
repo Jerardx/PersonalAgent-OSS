@@ -1,0 +1,82 @@
+# --- Secrets & state (NEVER commit) ---
+**/.env
+!**/.env.example
+**/.channel/
+shared/*.db
+shared/*.db-wal
+shared/*.db-shm
+shared/*.log
+shared/sessions/
+shared/backups/
+**/*.session
+**/*.session-journal
+# Google Workspace CLI (gws): OAuth client secret + encrypted tokens + keyring
+# (one dir per account: .gws-config-<label>/, plus the legacy single .gws-config/)
+**/.gws-config/
+**/.gws-config-*/
+**/client_secret*.json
+**/credentials.enc
+**/token_cache.json
+**/scripts/bin/gws
+# Google connector (admin/agent OAuth): per-account refresh tokens
+shared/google/
+# WHOOP connector (admin OAuth): per-account refresh tokens
+shared/whoop/
+**/*.token.json
+
+# --- Per-agent runtime data ---
+**/data/inbox/
+**/data/logs/
+**/data/cron-logs/
+# Instagram skill findings (raw JSON cache, media binaries, usage log) — runtime, per-bot
+**/data/instagram/
+agents/*/.cc-config/
+# Codex runtime: generated per spawn from .mcp.json (may carry MCP header tokens)
+agents/*/.codex/
+**/.playwright-mcp/
+# Agent-created skill runtime artifacts (keep the skill code, not its output)
+**/.claude/skills/**/logs/
+**/.claude/skills/**/outputs/
+**/.claude/skills/**/state/
+**/.claude/skills/**/*.log
+skills/**/outputs/
+skills/**/logs/
+skills/**/state/
+# codex-gpt-image default output dir (generated images; agents should write to data/inbox/)
+**/output/codex-gpt-image/
+
+# --- Python ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Node / React / Bun ---
+node_modules/
+web/dist/
+web/node_modules/
+plugin/**/node_modules/
+*.tsbuildinfo
+
+# --- OS / editor ---
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# ML model checkpoints downloaded by agents at runtime (large)
+**/checkpoints/
+
+# SSH keys
+**/keys/
+
+# Paid Fab asset packs (Fab Standard License) — never commit
+**/fab_pack/
+
+# Per-agent MCP settings may contain tokens
+**/.mcp.json
+# …except the plugin manifest (no secrets, needed for install)
+!plugin/**/.mcp.json

@@ -1,0 +1,12 @@
+{
+  "name": "telegram",
+  "description": "Enhanced Telegram channel for Claude Code (PersonalAgent fork) — messaging bridge with built-in access control, forum topics, reply/forward/quote context, inline-link Markdown, media albums, voice transcription, and a 👀 reaction on receipt. Manage pairing, allowlists, and policy via /telegram:access.",
+  "version": "0.1.0",
+  "keywords": [
+    "telegram",
+    "messaging",
+    "channel",
+    "mcp",
+    "personalagent"
+  ]
+}

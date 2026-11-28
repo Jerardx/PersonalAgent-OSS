@@ -1,0 +1,49 @@
+[project]
+name = "personal-agent"
+version = "0.1.0"
+description = "Personal assistant on Claude Code with a Telegram gateway, web admin/orchestrator, hybrid memory, voice, scheduling, and a read-only Telegram userbot. Many bots, one admin: one plugin process = one bot = one agent = one workspace."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # --- Orchestrator / admin (FastAPI) ---
+    "fastapi~=0.115",
+    "uvicorn[standard]~=0.32",
+    "pydantic-settings~=2.6",
+    "python-dateutil~=2.9",
+    "httpx~=0.27",
+    # --- Agent process management ---
+    "libtmux~=0.58",
+    # --- Scheduling ---
+    "apscheduler~=3.10",
+    "sqlalchemy~=2.0",
+    # --- Shared memory service (SQLite + sqlite-vec + FTS5) ---
+    "sqlite-vec~=0.1.6",
+    "openai~=1.55",
+    # --- Shared services exposed to agents via MCP ---
+    "mcp~=1.27",
+    # --- Telegram userbot (read-only) ---
+    "telethon~=1.36",
+    # --- Google connector (Gmail + Calendar, OAuth, multi-account) ---
+    "google-api-python-client~=2.150",
+    "google-auth~=2.35",
+    "google-auth-oauthlib~=1.2",
+    # --- Agent tools (called from the repo venv by agents) ---
+    "markitdown[all]>=0.1.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest~=8.3",
+    "ruff~=0.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["orchestrator", "services"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

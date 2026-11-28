@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "personalagent",
+  "description": "Local marketplace for PersonalAgent's enhanced Telegram channel plugin.",
+  "owner": {
+    "name": "PersonalAgent"
+  },
+  "plugins": [
+    {
+      "name": "telegram",
+      "description": "Enhanced Telegram channel for Claude Code — forum topics, reply/forward/quote context, inline-link Markdown, media albums, voice transcription, and a 👀 reaction on receipt.",
+      "category": "messaging",
+      "source": "./telegram"
+    }
+  ]
+}

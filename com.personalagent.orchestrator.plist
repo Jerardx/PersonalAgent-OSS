@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Always-on launchd agent for the PersonalAgent orchestrator.
+  Install (from the repo root — substitutes __REPO__ with this folder's absolute path):
+    sed "s|__REPO__|$(pwd)|g" com.personalagent.orchestrator.plist > ~/Library/LaunchAgents/com.personalagent.orchestrator.plist
+    launchctl load ~/Library/LaunchAgents/com.personalagent.orchestrator.plist
+  Stop / uninstall:
+    launchctl unload ~/Library/LaunchAgents/com.personalagent.orchestrator.plist
+  Re-run the sed install if the repo moves.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.personalagent.orchestrator</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__REPO__/start.command</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__REPO__</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <!-- Relaunch only on a crash (non-zero exit), not after a clean operator stop. -->
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+    <!-- Wait at least 10s between relaunches so a startup crash can't tight-loop. -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>__REPO__/shared/orchestrator.log</string>
+    <key>StandardErrorPath</key>
+    <string>__REPO__/shared/orchestrator.log</string>
+    <key>ProcessType</key>
+    <string>Background</string>
+</dict>
+</plist>

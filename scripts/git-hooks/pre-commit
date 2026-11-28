@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Refuse to commit secret/state files (Telegram session, tokens, API keys, DBs).
+# Installed by scripts/setup.sh into .git/hooks/pre-commit.
+set -euo pipefail
+
+pattern='(\.session(-journal)?$|\.login\.json$|\.db$|/\.channel/|/sessions/|/\.env$|/\.gws-config|client_secret.*\.json$|credentials\.enc$|token_cache\.json$|\.token\.json$|shared/google/|shared/whoop/)'
+bad="$(git diff --cached --name-only | grep -E "$pattern" | grep -v '\.env\.example$' || true)"
+
+if [ -n "$bad" ]; then
+  echo "✖ pre-commit blocked: these are secrets/state and must not be committed:"
+  echo "$bad" | sed 's/^/    /'
+  echo "  Unstage with: git restore --staged <file>   (they belong in .gitignore)"
+  exit 1
+fi
